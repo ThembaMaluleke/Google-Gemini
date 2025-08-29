@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crypto Candle Close Alerter</title>
+    <style>
+      :root {
+        --color-up: rgba(16, 185, 129, 1);
+        --color-down: rgba(239, 68, 68, 1);
+        --color-primary: #2563eb;
+        --color-bgn: #F0F2F5;
+        --color-bgl: #FFFFFF;
+        --color-txt: #1A202C;
+        --color-txt-dim: #718096;
+        --color-brd: #E2E8F0;
+      }
+      .dark {
+        --color-bgn: #131722;
+        --color-bgl: #1e222d;
+        --color-txt: #d1d4dc;
+        --color-txt-dim: #8a91a0;
+        --color-brd: #2a2e39;
+      }
+      body {
+        background-color: var(--color-bgn);
+      }
+    </style>
+    <script>
+      // Apply theme from localStorage before page load to prevent flash
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'up': 'var(--color-up)',
+              'down': 'var(--color-down)',
+              'primary': 'var(--color-primary)',
+              'bgn': 'var(--color-bgn)',
+              'bgl': 'var(--color-bgl)',
+              'txt': 'var(--color-txt)',
+              'txt-dim': 'var(--color-txt-dim)',
+              'brd': 'var(--color-brd)',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "recharts": "https://aistudiocdn.com/recharts@^3.1.2"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

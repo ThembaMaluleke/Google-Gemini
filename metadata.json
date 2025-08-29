@@ -1,0 +1,5 @@
+{
+  "name": "Candle Close Alerter",
+  "description": "An application that provides alerts when a candlestick on a 15-minute chart closes above or below a user-specified price point, enhanced with AI-powered market insights.",
+  "requestFramePermissions": []
+}
